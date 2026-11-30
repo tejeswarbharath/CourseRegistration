@@ -195,3 +195,41 @@ Implemented via `@Lock(LockModeType.PESSIMISTIC_WRITE)` with `jakarta.persistenc
 | **Seat Tracking** | Materialized `enrolled_count` column on `courses` | Dynamic `SELECT COUNT(*)` on `registrations` | Avoids scanning active registration rows on every request and gives a single row to lock; requires discipline to mutate `enrolled_count` only inside the `Course` lock (enforced via domain methods). |
 | **Drop History & Uniqueness** | `active_marker` (`TRUE`/`NULL`) unique constraint | Deleting dropped rows from `registrations` | Keeping `DROPPED` rows preserves audit history and distinguishes repeated drops (`409 Conflict`) from never-registered drops (`404 Not Found`), while `NULL` still permits future re-enrollment. |
 | **Test Database** | H2 (`MODE=PostgreSQL`) for unit/concurrency suite + PostgreSQL in runtime | Requiring live Postgres credentials for `mvn test` | H2 in PostgreSQL mode makes `mvn test` hermetic and fast without hardcoding user DB passwords, though subtle lock/isolation differences should still be validated against PostgreSQL in staging/CI (e.g., via Testcontainers). |
+
+--------------------------------------------------
+Prompt Information & Respective Screenshots
+--------------------------------------------------
+
+Create a spring service with enrollment, dropping & First in First out waitlist promotion.
+One controller endpoint to register user with a course.
+The course has a capacity of 10 seats.
+User is not allowed to create multiple entries for course registration.
+If user registration count is greater than 10. user is pushed to First in First out waitlist promotion queue.
+One controller endpoint to drop a user from a course.
+If user is dropped from the course, course register user count should be reduced.
+If course register user count is less than seat capacity, user from top of promotional queue(using FIFO policy) is added to course register user.
+Create a prerequisite with attributes like age (>19), degree (bachelor or master) and specialization(computer science). if user meets these prerequisite then user allowed to register the course.
+add unit test cases to verify seat capacity(available capacity, full capacity). 
+add unit test cases to cover duplicate requests, FIFO promotion, prerequisite failure, invalid drops or repeated drops.
+I have postgres db in local workspace add user data information in db.
+Additionally focus on considering data structure for concurrency related issues. because if multiple user tries to register from different system the details should not mix up in the database. Add locking pattern and focused concurrency test where possible. 
+Add design specification document describing document, api design, key proportions & tradeoffs.Create a spring service with enrollment, dropping & First in First out waitlist promotion.
+One controller endpoint to register user with a course.
+The course has a capacity of 10 seats.
+User is not allowed to create multiple entries for course registration.
+If user registration count is greater than 10. user is pushed to First in First out waitlist promotion queue.
+One controller endpoint to drop a user from a course.
+If user is dropped from the course, course register user count should be reduced.
+If course register user count is less than seat capacity, user from top of promotional queue(using FIFO policy) is added to course register user.
+Create a prerequisite with attributes like age (>19), degree (bachelor or master) and specialization(computer science). if user meets these prerequisite then user allowed to register the course.
+add unit test cases to verify seat capacity(available capacity, full capacity). 
+add unit test cases to cover duplicate requests, FIFO promotion, prerequisite failure, invalid drops or repeated drops.
+I have postgres db in local workspace add user data information in db.
+Additionally focus on considering data structure for concurrency related issues. because if multiple user tries to register from different system the details should not mix up in the database. Add locking pattern and focused concurrency test where possible. 
+Add design specification document describing document, api design, key proportions & tradeoffs.
+
+![alt text](<Db Connection.png>) 
+
+![alt text](<file creation.png>) 
+
+![alt text](Setup.png)
