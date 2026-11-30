@@ -213,19 +213,6 @@ add unit test cases to verify seat capacity(available capacity, full capacity).
 add unit test cases to cover duplicate requests, FIFO promotion, prerequisite failure, invalid drops or repeated drops.
 I have postgres db in local workspace add user data information in db.
 Additionally focus on considering data structure for concurrency related issues. because if multiple user tries to register from different system the details should not mix up in the database. Add locking pattern and focused concurrency test where possible. 
-Add design specification document describing document, api design, key proportions & tradeoffs.Create a spring service with enrollment, dropping & First in First out waitlist promotion.
-One controller endpoint to register user with a course.
-The course has a capacity of 10 seats.
-User is not allowed to create multiple entries for course registration.
-If user registration count is greater than 10. user is pushed to First in First out waitlist promotion queue.
-One controller endpoint to drop a user from a course.
-If user is dropped from the course, course register user count should be reduced.
-If course register user count is less than seat capacity, user from top of promotional queue(using FIFO policy) is added to course register user.
-Create a prerequisite with attributes like age (>19), degree (bachelor or master) and specialization(computer science). if user meets these prerequisite then user allowed to register the course.
-add unit test cases to verify seat capacity(available capacity, full capacity). 
-add unit test cases to cover duplicate requests, FIFO promotion, prerequisite failure, invalid drops or repeated drops.
-I have postgres db in local workspace add user data information in db.
-Additionally focus on considering data structure for concurrency related issues. because if multiple user tries to register from different system the details should not mix up in the database. Add locking pattern and focused concurrency test where possible. 
 Add design specification document describing document, api design, key proportions & tradeoffs.
 
 ![alt text](<Db Connection.png>) 
